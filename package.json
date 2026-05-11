@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "express": "^4.21.0",
+    "mongoose": "^8.7.0",
+    "mysql": "^2.18.1",
+    "portfinder": "^1.0.32",
+    "socket.io": "^4.8.0"
+  }
+}

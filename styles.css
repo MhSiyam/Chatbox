@@ -1,0 +1,145 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  display: flex;
+  height: 100vh;
+  background-color: #fdfbfb;
+}
+
+.container {
+  display: flex;
+  width: 1000%;
+  height: 100%;
+}
+
+.left-sidebar {
+  border-right: 1px solid #ddd;
+  padding: 20px;
+  box-sizing: border-box;
+}
+.center-sidebar {
+  width: 200px;
+  height: 30%;
+  background-color: #f4f3f2;
+  border-right: 1px solid #ddd;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+
+.left-sidebar {
+  width: 200px;
+  height: 10%;
+  background-color: #f4f4f4;
+  border-right: none;
+  border-left: 1px solid #ddd;
+}
+
+.left-sidebar ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.left-sidebar ul li {
+  margin: 10px 0;
+}
+
+.left-sidebar ul li a {
+  text-decoration: none;
+  color: #585656;
+  display: block;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.left-sidebar ul li a:hover {
+  background-color: #ddd;
+}
+
+.center-sidebar ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.center-sidebar ul li {
+  margin: 10px 0;
+}
+
+.center-sidebar ul li a {
+  text-decoration: none;
+  color: #585656;
+  display: block;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.center-sidebar ul li a:hover {
+  background-color: #ddd;
+}
+
+.chat-container {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+  border-left: 1px solid #ddd;
+}
+
+.message-container {
+  flex: 1;
+  overflow-y: auto;
+  margin-bottom: 20px;
+}
+
+.message {
+  display: flex;
+  align-items: center;
+  margin: 60px 0;
+  max-width: 60%;
+}
+
+.sender-message {
+  background-color: #e0e0e0;
+  color: #000;
+  box-align: flex-start;
+  padding: 20px;
+  border-radius: 50px;
+}
+
+.receiver-message {
+  background-color: #b87834;
+  color: #fff;
+  box-align: flex-end;
+  padding: 70px;
+  border-radius: 60px;
+}
+
+.message-input {
+  display: flex;
+  align-items: center;
+}
+
+.message-input input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  outline: none;
+}
+
+.message-input button {
+  padding: 10px;
+  margin-left: 10px;
+  background-color: #bc7e36;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.message-input button:hover {
+  background-color: #494948;
+}

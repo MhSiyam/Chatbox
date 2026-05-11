@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat Application</title>
+  <script src="https://cdn.jsdelivr.net/npm/socket.io@2.3.0/dist/socket.io.js"></script>
+</head>
+<body>
+  <h1>Chat Application</h1>
+  <input type="text" id="message-input" placeholder="Type a message...">
+  <button id="send-button">Send</button>
+  <div id="chat-log"></div>
+
+  <script>
+    const socket = io('http://localhost:3000');
+
+    // Handle new message events
+    socket.on('newMessage', (message) => {
+      const chatLog = document.getElementById('chat-log');
+      const newMessageElement = document.createElement('p');
+      newMessageElement.textContent = `${message.sender}: ${message.text}`;
+      chatLog.appendChild(newMessageElement);
+    });
+
+    // Handle send button clicks
+    document.getElementById('send-button').addEventListener('click', () => {
+      const messageInput = document.getElementById('message-input');
+      const message = {
+        text: messageInput.value,
+        sender: 'John Doe',
+        receiver: 'Jane Doe'
+      };
+      socket.emit('newMessage', message);
+      messageInput.value = '';
+    });
+
+    // Handle connection establishment
+    socket.on('connect', () => {
+      console.log('Connected to the server');
+    });
+
+    // Handle connection error
+    socket.on('connect_error', (error) => {
+      console.log('Error connecting to the server:', error);
+    });
+
+    // Handle disconnection
+    socket.on('disconnect', () => {
+      console.log('Disconnected from the server');
+    });
+  </script>
+</body>
+</html>
